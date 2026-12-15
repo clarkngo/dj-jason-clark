@@ -14,6 +14,7 @@ import json
 import os
 import sys
 import time
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(__file__))
 from spotify_playlist import (clean_title, primary_artist, score, slug,  # noqa: E402
@@ -101,8 +102,18 @@ def match(yt, cache, track):
     if remix and remix.lower().split()[0] not in cand["name"].lower():
         status = "original_instead_of_remix"
     if not artist:
-        status = "matched_title_only"
+        # No artist in Serato: keep the match only if a YouTube artist's name is written in
+        # the Serato title itself (e.g. "【東方EDM】 EVIL CRUSH 「Alstroemeria Records」").
+        raw = _loose(track.get("title", ""))
+        named = any(len(_loose(a["name"])) >= 3 and _loose(a["name"]) in raw for a in cand["artists"])
+        status = "matched_artist_in_title" if named else "uncertain_skipped"
     return cand, status, title, artist
+
+
+def _loose(s):
+    """Lowercase letters/digits only, any script (keeps Japanese, drops brackets and spaces)."""
+    s = unicodedata.normalize("NFKC", s or "").lower()
+    return "".join(ch for ch in s if ch.isalnum())
 
 
 def process(yt, cache, crate):
@@ -110,7 +121,9 @@ def process(yt, cache, crate):
     total = len(crate["tracks"])
     for i, t in enumerate(crate["tracks"], 1):
         cand, status, title, artist = match(yt, cache, t)
-        if cand and cand["id"] in seen:
+        if status == "uncertain_skipped":
+            pass  # listed in the report, not added to the playlist
+        elif cand and cand["id"] in seen:
             status = "duplicate"
         elif cand:
             seen.add(cand["id"])

@@ -174,8 +174,8 @@
   const tabs = [...document.querySelectorAll(".tabbar a")];
   const setTab = (id) => tabs.forEach((a) => a.setAttribute("aria-current", a.dataset.tab === id ? "true" : "false"));
   setTab("top");
-  const sections = ["mixes", "about", "playlists", "crates", "stats", "book"].map((id) => document.getElementById(id));
-  const tabFor = { about: "mixes", stats: "crates" };
+  const sections = ["mixes", "about", "live", "playlists", "crates", "stats", "book"].map((id) => document.getElementById(id));
+  const tabFor = { about: "mixes", live: "mixes", stats: "crates" };
   addEventListener("scroll", () => {
     const y = scrollY + innerHeight * 0.35;
     let cur = "top";

@@ -12,7 +12,15 @@ from ytmusic_playlist import BROWSER_FILE, signed_in_client  # noqa: E402
 
 which = "browser" if os.path.exists(BROWSER_FILE) else "OAuth"
 try:
-    pls = signed_in_client().get_library_playlists(limit=25)
+    yt = signed_in_client()
+    try:
+        name = yt.get_account_info().get("accountName")
+    except Exception:
+        name = None  # no account header: YouTube sees this sign-in as signed out
+    pls = yt.get_library_playlists(limit=25) if name else []
 except Exception as e:
-    sys.exit(f"YouTube Music refused the {which} sign-in: {e}")
-print(f"OK: YouTube Music {which} sign-in works ({len(pls)} library playlists readable).")
+    sys.exit(f"YouTube Music refused the {which} sign-in: {e}\nCopy fresh headers (scripts/YTMUSIC.md step 2).")
+if not name:
+    sys.exit(f"The {which} sign-in has expired (YouTube treats it as signed out).\n"
+             "Copy fresh headers (scripts/YTMUSIC.md step 2).")
+print(f"OK: signed in to YouTube Music as {name} ({len(pls)} library playlists readable).")
