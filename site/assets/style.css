@@ -403,3 +403,5 @@ td.muted { color: var(--muted); }
 }
 .pl-group { grid-column: 1 / -1; margin: 18px 0 -6px; font: 600 .85rem var(--display); color: var(--muted); text-transform: uppercase; letter-spacing: .14em; }
 .pl-group:first-child { margin-top: 0; }
+.pl-desc { margin: 6px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+@media (max-width: 820px) { .pl-desc { font-size: .78rem; } }

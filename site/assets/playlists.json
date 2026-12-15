@@ -100,5 +100,77 @@
   "youtube": "https://music.youtube.com/playlist?list=PLZpCHS2tn1Pw",
   "tracks": 13,
   "cover": "assets/covers/halloween-edm.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – Signature Set",
+  "youtube": "https://music.youtube.com/playlist?list=PLGvY805MqPcs",
+  "tracks": 50,
+  "cover": "assets/covers/dj-jason-clark-signature-set.jpg",
+  "group": "Curated",
+  "desc": "The songs I've played most across my recorded sets, 2015–2021, sequenced like a night out."
+ },
+ {
+  "name": "DJ Jason Clark – Wedding Dance Floor",
+  "youtube": "https://music.youtube.com/playlist?list=PLVByt5Zp_KaY",
+  "tracks": 60,
+  "cover": "assets/covers/dj-jason-clark-wedding-dance-floor.jpg",
+  "group": "Curated",
+  "desc": "Crowd-pleasers from the weddings I've played: everyone from the flower girl to the grandparents."
+ },
+ {
+  "name": "DJ Jason Clark – Dinner & Cocktail Hour",
+  "youtube": "https://music.youtube.com/playlist?list=PLR7oWy4hIW7k",
+  "tracks": 40,
+  "cover": "assets/covers/dj-jason-clark-dinner-cocktail-hour.jpg",
+  "group": "Curated",
+  "desc": "Easy, warm and familiar: background for dinner, drinks and first conversations."
+ },
+ {
+  "name": "DJ Jason Clark – Peak Hour",
+  "youtube": "https://music.youtube.com/playlist?list=PLIfMwlEbDF0U",
+  "tracks": 50,
+  "group": "Curated",
+  "desc": "Big-room, electro and festival house at 124–132 BPM, for when the night is at full tilt.",
+  "cover": "assets/covers/dj-jason-clark-peak-hour.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – Throwback Party",
+  "youtube": "https://music.youtube.com/playlist?list=PLEpQrG7aazMI",
+  "tracks": 60,
+  "cover": "assets/covers/dj-jason-clark-throwback-party.jpg",
+  "group": "Curated",
+  "desc": "80s, 90s and 2000s hits that still fill a dance floor."
+ },
+ {
+  "name": "DJ Jason Clark – Hip Hop & R&B",
+  "youtube": "https://music.youtube.com/playlist?list=PLOMtyYwcrtdc",
+  "tracks": 60,
+  "cover": "assets/covers/dj-jason-clark-hip-hop-r-b.jpg",
+  "group": "Curated",
+  "desc": "Hip hop and R&B from the 90s to now, the slower, heavier side of my sets."
+ },
+ {
+  "name": "DJ Jason Clark – Moombah, Latin & Dancehall",
+  "youtube": "https://music.youtube.com/playlist?list=PLQ6fyqELIU6o",
+  "tracks": 40,
+  "cover": "assets/covers/dj-jason-clark-moombah-latin-dancehall.jpg",
+  "group": "Curated",
+  "desc": "Moombahton, reggaeton, Latin pop and dancehall: 95–110 BPM with a bounce."
+ },
+ {
+  "name": "DJ Jason Clark – OPM Favorites",
+  "youtube": "https://music.youtube.com/playlist?list=PLAlaVUB82Xso",
+  "tracks": 40,
+  "cover": "assets/covers/dj-jason-clark-opm-favorites.jpg",
+  "group": "Curated",
+  "desc": "Original Pilipino Music: the OPM I play for Filipino crowds, from the 80s to now."
+ },
+ {
+  "name": "DJ Jason Clark – Deep, Disco & Tropical",
+  "youtube": "https://music.youtube.com/playlist?list=PLbYZiZbamdSo",
+  "tracks": 40,
+  "cover": "assets/covers/dj-jason-clark-deep-disco-tropical.jpg",
+  "group": "Curated",
+  "desc": "Deep house, nu disco and tropical house: warm-up and sunset energy."
  }
 ]

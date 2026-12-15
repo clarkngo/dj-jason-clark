@@ -26,15 +26,19 @@
         const d = +m[1];
         return d >= 50 ? 1900 + d : 2000 + d;
       };
-      // group: Pop first, then EDM (Level 1-4 before the themed ones)
-      const group = (n) => (/\bEDM\b/i.test(n) ? 1 : 0);
+      // groups: curated sets first (in the order they were made), then the Pop and EDM crates
+      const GROUPS = ["Curated", "Pop", "EDM"];
+      const LABEL = { Curated: "Curated sets", Pop: "Pop crates", EDM: "EDM crates" };
+      const group = (p) => p.group || (/\bEDM\b/i.test(p.name) ? "EDM" : "Pop");
       const level = (n) => { const m = short(n).match(/^Level (\d+)/i); return m ? +m[1] : 99; };
-      list.sort((a, b) => group(a.name) - group(b.name) || decade(a.name) - decade(b.name) ||
-        level(a.name) - level(b.name) || short(a.name).localeCompare(short(b.name)));
+      const order = new Map(list.map((p, i) => [p, i]));
+      list.sort((a, b) => GROUPS.indexOf(group(a)) - GROUPS.indexOf(group(b)) ||
+        (group(a) === "Curated" ? order.get(a) - order.get(b) : 0) ||
+        decade(a.name) - decade(b.name) || level(a.name) - level(b.name) || short(a.name).localeCompare(short(b.name)));
       let lastGroup = null;
       grid.innerHTML = list.map((p) => {
-        const g = group(p.name);
-        const head = g !== lastGroup ? `<h3 class="pl-group">${g ? "EDM" : "Pop"}</h3>` : "";
+        const g = group(p);
+        const head = g !== lastGroup ? `<h3 class="pl-group">${LABEL[g] || g}</h3>` : "";
         lastGroup = g;
         return head + card(p);
       }).join("");
@@ -51,6 +55,7 @@
           <a class="pl-cover" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Open ${esc(short(p.name))}">${cover}<span class="pl-play" aria-hidden="true"></span></a>
           <h3>${esc(short(p.name))}</h3>
           <p class="pl-meta">${p.tracks ? fmt(p.tracks) + " songs" : ""}</p>
+          ${p.desc ? `<p class="pl-desc">${esc(p.desc)}</p>` : ""}
           <div class="links">${links}</div>
         </article>`;
       }
