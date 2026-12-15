@@ -1,1 +1,68 @@
-[]
+[
+ {
+  "name": "DJ Jason Clark – Electropop",
+  "youtube": "https://music.youtube.com/playlist?list=PLMJYJm8q_BP4",
+  "tracks": 6,
+  "cover": "assets/covers/dj-jason-clark-electropop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLTgV_pZ5KwT8",
+  "tracks": 126,
+  "cover": "assets/covers/dj-jason-clark-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 00s Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLVn9A9L2gFaU",
+  "tracks": 122,
+  "cover": "assets/covers/dj-jason-clark-00s-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 10s Dance Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLA5Qc1IJAaM4",
+  "tracks": 82,
+  "cover": "assets/covers/dj-jason-clark-10s-dance-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 10s Latin Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLaeCN1dwFCrg",
+  "tracks": 4,
+  "cover": "assets/covers/dj-jason-clark-10s-latin-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 10s Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLaW5fc00bnQE",
+  "tracks": 251,
+  "cover": "assets/covers/dj-jason-clark-10s-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 20s Dance Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLLAinXBarStA",
+  "tracks": 34,
+  "cover": "assets/covers/dj-jason-clark-20s-dance-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 20s Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLUwlUYqSAiqQ",
+  "tracks": 80,
+  "cover": "assets/covers/dj-jason-clark-20s-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 70s Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLEhKYoKka0RE",
+  "tracks": 2,
+  "cover": "assets/covers/dj-jason-clark-70s-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 80s Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLbjExVd6XgTM",
+  "tracks": 25,
+  "cover": "assets/covers/dj-jason-clark-80s-pop.jpg"
+ },
+ {
+  "name": "DJ Jason Clark – 90s Pop",
+  "youtube": "https://music.youtube.com/playlist?list=PLDJHoCwTbVkI",
+  "tracks": 165,
+  "cover": "assets/covers/dj-jason-clark-90s-pop.jpg"
+ }
+]

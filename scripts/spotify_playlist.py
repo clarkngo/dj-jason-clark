@@ -374,7 +374,7 @@ def run(sp, cache, groups, args):
 SITE_PLAYLISTS = os.path.join(os.path.dirname(__file__), "..", "site", "assets", "playlists.json")
 
 
-def publish_to_site(name, service, url, count):
+def publish_to_site(name, service, url, count, cover=None):
     """Add or update this playlist on the website (site/assets/playlists.json)."""
     items = []
     if os.path.exists(SITE_PLAYLISTS):
@@ -386,6 +386,8 @@ def publish_to_site(name, service, url, count):
         items.append(entry)
     entry[service] = url
     entry["tracks"] = max(count, entry.get("tracks", 0))
+    if cover:
+        entry["cover"] = cover
     with open(SITE_PLAYLISTS, "w") as f:
         json.dump(items, f, ensure_ascii=False, indent=1)
     print(f"  added to site: {os.path.relpath(SITE_PLAYLISTS)}")

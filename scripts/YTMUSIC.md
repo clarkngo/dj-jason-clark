@@ -16,42 +16,33 @@ Searching YouTube Music doesn't need a sign-in, so you can see the match report 
 
 Reports land in `data/ytmusic/*-report.csv` (same status column as the Spotify ones).
 
-## 2. One-time sign-in, to create playlists (about 10 minutes)
+## 2. One-time sign-in, to create playlists (about 3 minutes)
 
-YouTube Music has no official playlist API for personal use, so ytmusicapi signs in
-through a Google OAuth app that you own:
+YouTube Music rejects Google OAuth tokens from personal Cloud apps ("HTTP 400: Request contains an
+invalid argument"), so sign in by copying your browser's request headers:
 
-1. Open <https://console.cloud.google.com/> and create a project (e.g. `dj-playlists`).
-2. **APIs & Services → Library** → search **YouTube Data API v3** → **Enable**.
-3. **APIs & Services → OAuth consent screen** (also called "Google Auth Platform"):
-   - User type: **External**, app name anything, your email as support and developer contact.
-   - **Audience / Test users** → **Add users** → add the Google account you use for YouTube Music.
-   - Leave it in **Testing**; no verification needed for your own account.
-4. **APIs & Services → Credentials → Create credentials → OAuth client ID**
-   - Application type: **TVs and Limited Input devices**
-   - Create, then copy the **Client ID** and **Client secret**.
-5. In Terminal, from the project folder (type these yourself; keep the secret out of chat):
+1. In Chrome, open <https://music.youtube.com> signed in to your account.
+2. Open DevTools (**Cmd+Option+I**) → **Network** tab, type `browse` in the filter box.
+3. Click **Library** in YouTube Music so a `browse?...` request appears; click it.
+4. In **Headers**, scroll to **Request Headers**, tick **Raw** if shown, select from `accept:` (or the
+   first header) to the end of that section, and copy.
+5. In Terminal, from the project folder:
 
 ```bash
-export YTM_CLIENT_ID="paste client id"
+.venv/bin/ytmusicapi browser --file data/ytmusic/browser.json
 ```
+
+   Paste the headers, press **Enter**, then **Ctrl-D**. This saves `data/ytmusic/browser.json`
+   (git-ignored). It holds your YouTube login cookies: treat it like a password. Signing out of
+   YouTube Music in that browser invalidates it.
+
+6. Check it (read-only, creates nothing):
 
 ```bash
-export YTM_CLIENT_SECRET="paste client secret"
+.venv/bin/python scripts/ytmusic_check.py
 ```
-
-```bash
-.venv/bin/ytmusicapi oauth --file data/ytmusic/oauth.json --client-id "$YTM_CLIENT_ID" --client-secret "$YTM_CLIENT_SECRET"
-```
-
-   It prints a google.com/device link and a code. Open the link, enter the code, sign in with your
-   YouTube Music account and allow access (Google warns the app is unverified: click **Continue**,
-   it's your own app). Back in Terminal, press **Enter**. This saves `data/ytmusic/oauth.json`
-   (git-ignored; treat it like a password).
 
 ## 3. Create the playlists
-
-In the same Terminal (the two `export` lines must be set):
 
 ```bash
 .venv/bin/python scripts/ytmusic_playlist.py --match "Pop" --exclude "july 9"

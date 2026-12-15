@@ -18,16 +18,30 @@
         grid.innerHTML = '<p class="empty">Spotify and YouTube Music playlists are on the way.</p>';
         return;
       }
+      // "DJ Jason Clark – 90s Pop" -> "90s Pop"; sort undated first, then by decade
+      const short = (n) => n.replace(/^DJ Jason Clark\s*[–-]\s*/i, "");
+      const decade = (n) => {
+        const m = short(n).match(/^(\d0)s\b/);
+        if (!m) return -1;
+        const d = +m[1];
+        return d >= 50 ? 1900 + d : 2000 + d;
+      };
+      list.sort((a, b) => decade(a.name) - decade(b.name) || short(a.name).localeCompare(short(b.name)));
       grid.innerHTML = list.map((p) => {
-        const sid = (p.spotify || "").match(/playlist\/([A-Za-z0-9]+)/);
-        const embed = sid
-          ? `<iframe loading="lazy" title="${esc(p.name)} on Spotify" src="https://open.spotify.com/embed/playlist/${sid[1]}?theme=0" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`
-          : "";
+        const href = p.youtube || p.spotify;
+        const cover = p.cover
+          ? `<img src="${esc(p.cover)}" alt="" loading="lazy">`
+          : `<span class="pl-cover-fallback">${esc(short(p.name))}</span>`;
         const links = [
-          p.spotify && `<a href="${esc(p.spotify)}" target="_blank" rel="noopener">Spotify</a>`,
-          p.youtube && `<a href="${esc(p.youtube)}" target="_blank" rel="noopener">YouTube Music</a>`,
+          p.youtube && `<a class="pl-btn yt" href="${esc(p.youtube)}" target="_blank" rel="noopener">YouTube Music</a>`,
+          p.spotify && `<a class="pl-btn sp" href="${esc(p.spotify)}" target="_blank" rel="noopener">Spotify</a>`,
         ].filter(Boolean).join("");
-        return `<article class="playlist-card"><h3>${esc(p.name)}</h3>${embed}<div class="links">${links}<span>${p.tracks ? fmt(p.tracks) + " tracks" : ""}</span></div></article>`;
+        return `<article class="playlist-card">
+          <a class="pl-cover" href="${esc(href)}" target="_blank" rel="noopener" aria-label="Open ${esc(short(p.name))}">${cover}<span class="pl-play" aria-hidden="true"></span></a>
+          <h3>${esc(short(p.name))}</h3>
+          <p class="pl-meta">${p.tracks ? fmt(p.tracks) + " songs" : ""}</p>
+          <div class="links">${links}</div>
+        </article>`;
       }).join("");
     });
 

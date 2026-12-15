@@ -24,6 +24,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(ROOT, "data", "ytmusic")
 CACHE_FILE = os.path.join(OUT, "cache.json")
 TOKEN_FILE = os.path.join(OUT, "oauth.json")
+BROWSER_FILE = os.path.join(OUT, "browser.json")
 MIN_GAP = float(os.environ.get("YTM_MIN_GAP", "0.5"))
 _last = [0.0]
 
@@ -129,11 +130,38 @@ def process(yt, cache, crate):
     return ids, rows
 
 
+COVER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site", "assets", "covers")
+
+
+def playlist_cover(yt, pid, name):
+    """Save one of your playlists' cover (YouTube builds it from the first songs) into the
+    site and return its site-relative path. Saved locally because Google rate-limits
+    pages that load many of its images at once."""
+    import requests
+    try:
+        url = next(p["thumbnails"][-1]["url"] for p in yt.get_library_playlists(limit=None)
+                   if p.get("playlistId") == pid and p.get("thumbnails"))
+        url = url.split("=")[0] + "=s400"  # 400px is plenty for the cards
+        r = requests.get(url, timeout=30)
+        r.raise_for_status()
+    except Exception:
+        return None
+    os.makedirs(COVER_DIR, exist_ok=True)
+    fname = f"{slug(name)}.jpg"
+    with open(os.path.join(COVER_DIR, fname), "wb") as f:
+        f.write(r.content)
+    return f"assets/covers/{fname}"
+
+
 def signed_in_client():
+    # Browser sign-in (copied request headers) is preferred: YouTube Music rejects
+    # OAuth tokens from personal Google Cloud apps with "HTTP 400 invalid argument".
+    if os.path.exists(BROWSER_FILE):
+        return YTMusic(BROWSER_FILE)
     cid, secret = os.environ.get("YTM_CLIENT_ID"), os.environ.get("YTM_CLIENT_SECRET")
     if not (cid and secret and os.path.exists(TOKEN_FILE)):
         sys.exit("Creating playlists needs sign-in. Follow scripts/YTMUSIC.md "
-                 "(set YTM_CLIENT_ID / YTM_CLIENT_SECRET and create data/ytmusic/oauth.json).")
+                 "(create data/ytmusic/browser.json).")
     from ytmusicapi import OAuthCredentials
     return YTMusic(TOKEN_FILE, oauth_credentials=OAuthCredentials(client_id=cid, client_secret=secret))
 
@@ -191,7 +219,7 @@ def main():
         url = f"https://music.youtube.com/playlist?list={pid}"
         print(f"  created: {url}  ({len(ids)} tracks)")
         if args.privacy != "PRIVATE":
-            publish_to_site(pl_name, "youtube", url, len(ids))
+            publish_to_site(pl_name, "youtube", url, len(ids), cover=playlist_cover(writer, pid, pl_name))
 
 
 if __name__ == "__main__":
