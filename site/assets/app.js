@@ -74,6 +74,19 @@
       if (items.length === 1) { html += btn(items[0].i, top, items[0].n); continue; }
       html += `<details><summary>${esc(top === "--s" ? "Mixed eras" : top)}</summary>${items.map((x) => btn(x.i, x.label, x.n)).join("")}</details>`;
     }
+    // Native picker for phones (same crates, grouped)
+    const sel = $("#crate-select");
+    sel.innerHTML = `<option value="">All crates (${fmt(LIB.tracks.length)})</option>` + order.map((top) => {
+      const items = groups.get(top);
+      const name = top === "--s" ? "Mixed eras" : top;
+      if (items.length === 1) return `<option value="${items[0].i}">${esc(name)} (${fmt(items[0].n)})</option>`;
+      return `<optgroup label="${esc(name)}">${items.map((x) => `<option value="${x.i}">${esc(x.label)} (${fmt(x.n)})</option>`).join("")}</optgroup>`;
+    }).join("");
+    sel.addEventListener("change", () => {
+      const b = list.querySelector(`button[data-crate="${sel.value}"]`);
+      if (b) b.click();
+    });
+
     const list = $("#crate-list");
     list.innerHTML = html;
     list.addEventListener("click", (e) => {
@@ -82,6 +95,7 @@
       list.querySelectorAll("button[aria-pressed]").forEach((x) => x.setAttribute("aria-pressed", "false"));
       b.setAttribute("aria-pressed", "true");
       state.crate = b.dataset.crate === "" ? null : +b.dataset.crate;
+      $("#crate-select").value = b.dataset.crate;
       state.shown = PAGE;
       render();
     });
@@ -141,6 +155,20 @@
     th.setAttribute("aria-sort", state.dir === 1 ? "ascending" : "descending");
     render();
   }));
+
+  // ---------- bottom tab bar: highlight the section in view ----------
+  const tabs = [...document.querySelectorAll(".tabbar a")];
+  const setTab = (id) => tabs.forEach((a) => a.setAttribute("aria-current", a.dataset.tab === id ? "true" : "false"));
+  setTab("top");
+  const sections = ["mixes", "about", "playlists", "crates", "stats", "book"].map((id) => document.getElementById(id));
+  const tabFor = { about: "mixes", stats: "crates" };
+  addEventListener("scroll", () => {
+    const y = scrollY + innerHeight * 0.35;
+    let cur = "top";
+    for (const sec of sections) if (sec && sec.offsetTop <= y) cur = tabFor[sec.id] || sec.id;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = "book";
+    setTab(cur);
+  }, { passive: true });
 
   // ---------- charts ----------
   function renderCharts() {

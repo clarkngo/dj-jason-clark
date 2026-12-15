@@ -25,10 +25,14 @@
     if (count) count.textContent = mixes.length;
   }
 
-  function play(m) {
+  const mobile = matchMedia("(max-width: 820px)");
+
+  function play(m, autoplay) {
     current = m.key;
     const feed = encodeURIComponent(m.key);
-    $("#player").innerHTML = `<iframe title="${esc(m.name)}" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&hide_artwork=0&light=0&feed=${feed}" allow="autoplay; encrypted-media"></iframe>`;
+    const mini = mobile.matches ? "&mini=1" : "";
+    $("#player").innerHTML = `<iframe title="${esc(m.name)}" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=0${mini}${autoplay ? "&autoplay=1" : ""}&feed=${feed}" allow="autoplay; encrypted-media"></iframe>`;
+    document.body.classList.add("has-player");
     document.querySelectorAll(".mix").forEach((b) => b.setAttribute("aria-current", b.dataset.key === current ? "true" : "false"));
   }
 
@@ -65,8 +69,12 @@
     const b = e.target.closest(".mix");
     if (!b) return;
     const m = mixes.find((x) => x.key === b.dataset.key);
-    if (m) { play(m); $("#player").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    if (!m) return;
+    play(m, true);
+    if (!mobile.matches) $("#player").scrollIntoView({ behavior: "smooth", block: "center" });
   });
+  // Switch between the full and docked mini player when the screen size changes.
+  mobile.addEventListener("change", () => { const m = mixes.find((x) => x.key === current); if (m) play(m, false); });
   $("#mix-more").addEventListener("click", () => { shown += PAGE; renderGrid(); });
 
   load().then(() => {
