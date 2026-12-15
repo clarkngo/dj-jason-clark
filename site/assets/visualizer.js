@@ -120,19 +120,32 @@
       size(); kickoff();
       // The widget API talks to the player's own window, which exists only once the iframe has
       // loaded: connect on the iframe's load event (attach runs right after it is inserted).
-      const token = {};
+      const token = { connected: false };
       attempt = token;
       const connect = (Mixcloud) => {
         const w = Mixcloud.PlayerWidget(iframe);
-        widget = w;
         return w.ready.then(() => {
-          if (attempt !== token || !iframe.isConnected) return;  // a newer mix has replaced this player
-          widget = w;  // the attempt that answered becomes the live one
+          // ignore a player that a newer mix replaced, and any later answer once one has connected
+          if (attempt !== token || !iframe.isConnected || token.connected) return;
+          token.connected = true;
+          widget = w;
           w.events.play.on(() => widget === w && setPlaying(true));
           w.events.pause.on(() => widget === w && setPlaying(false));
           w.events.ended.on(() => widget === w && setPlaying(false));
           w.events.buffering.on(() => widget === w && setPlaying(false));
           w.events.progress.on((p) => { if (widget === w) { pos = p; posAt = performance.now(); if (!playing) setPlaying(true); } });
+          // Events can go missing when the handshake took several tries, so also ask the player
+          // twice a second whether it is playing and where it is.
+          const poll = () => {
+            if (attempt !== token || !iframe.isConnected || widget !== w) return;
+            const timeout = new Promise((r) => setTimeout(() => r([null, null]), 2000));
+            Promise.race([Promise.all([w.getIsPaused(), w.getPosition()]), timeout]).then(([paused, p]) => {
+              if (attempt !== token || paused === null) return;
+              if (typeof p === "number") { pos = p; posAt = performance.now(); }
+              if (paused === playing) setPlaying(!paused);
+            }).catch(() => {}).finally(() => setTimeout(poll, 500));
+          };
+          poll();
         });
       };
       // The API asks the player once; if the player's app has not started yet the question is lost,
@@ -140,9 +153,8 @@
       widget = null;
       const tryConnect = (Mixcloud, n) => {
         if (attempt !== token || !iframe.isConnected || n > 15) return;
-        let done = false;
-        connect(Mixcloud).then(() => { done = true; });
-        setTimeout(() => { if (!done) tryConnect(Mixcloud, n + 1); }, 1000);
+        connect(Mixcloud);
+        setTimeout(() => { if (!token.connected) tryConnect(Mixcloud, n + 1); }, 1000);
       };
       iframe.addEventListener("load", () => {
         loadApi().then((Mixcloud) => tryConnect(Mixcloud, 1)).catch(() => {});  // no API: bars rest
