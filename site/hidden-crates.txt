@@ -1,0 +1,17 @@
+# Crates left off the public site. One crate name (or the start of one) per line, case-insensitive.
+# Edit, then re-run: python3 scripts/build_site_data.py
+# Tools and utility crates
+effects
+all acapellas
+all instrumental
+instrumental 6
+awesome snare
+bassline
+crate 
+bpm student
+recorded
+dj jason clark stinger
+# Record-pool dumps (huge, not curated)
+all mixtapes
+music packs / funkymix
+music packs / wicked mix

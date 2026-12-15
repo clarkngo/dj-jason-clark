@@ -1,0 +1,11 @@
+# Raw Serato library (contains local file paths) - never publish
+database V2
+Subcrates/
+# Generated exports - regenerate with scripts/serato_export.py
+data/
+.DS_Store
+.venv/
+.cache*
+browser.json
+oauth.json
+__pycache__/

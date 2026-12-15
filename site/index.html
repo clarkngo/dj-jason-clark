@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJ Jason Clark</title>
+<meta name="description" content="DJ Jason Clark: open-format DJ for clubs, parties and weddings. Pop, EDM, hip hop, R&B and OPM. Playlists, crates and bookings.">
+<meta property="og:title" content="DJ Jason Clark">
+<meta property="og:description" content="Open-format DJ. Pop, EDM, hip hop, R&B, OPM. Playlists and bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">DJ&nbsp;JASON&nbsp;CLARK</a>
+  <nav>
+    <a href="#mixes">Mixes</a>
+    <a href="#playlists">Playlists</a>
+    <a href="#crates">Crates</a>
+    <a href="#stats">Sound</a>
+    <a class="btn btn-sm" href="#book">Book</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="kicker">Open-format DJ</p>
+    <h1>DJ Jason Clark</h1>
+    <p class="lede">Seattle-based Filipino-Chinese DJ and producer. Pop, EDM, hip hop, R&amp;B and OPM, from 70s throwbacks to this week's Top&nbsp;40. Clubs, parties, proms and weddings.</p>
+    <div class="cta">
+      <a class="btn" href="#mixes">Listen to mixes</a>
+      <a class="btn btn-ghost" href="#book">Book a set</a>
+    </div>
+    <dl class="hero-stats" id="hero-stats"></dl>
+  </section>
+
+  <section id="mixes" class="section">
+    <div class="section-head">
+      <h2>Mixes</h2>
+      <p>Live sets and studio mixes on <a href="https://www.mixcloud.com/djjasonclark/" target="_blank" rel="noopener">Mixcloud</a>.</p>
+    </div>
+    <div class="player" id="player"></div>
+    <div class="chips" id="mix-tags" role="group" aria-label="Filter mixes by genre"></div>
+    <div class="mix-grid" id="mix-grid"><p class="empty">Loading mixes…</p></div>
+    <button class="btn btn-ghost more" id="mix-more" hidden>More mixes</button>
+  </section>
+
+  <section id="about" class="section about">
+    <div>
+      <h2>About</h2>
+      <p>Jason Clark is a Filipino-Chinese DJ and producer based in Seattle. He's a multi-genre DJ who reads the room, whether it's a packed club, a wedding dance floor or a backyard party, and makes the night one people remember.</p>
+      <p>He's played Hideout in Manila and BGC, school proms, corporate events and weddings from Seattle to Arizona, with sets that run from 80s classics and OPM to future house, tropical and hip hop.</p>
+    </div>
+    <dl class="about-stats" id="about-stats">
+      <div><dt>Mixes</dt><dd>100+</dd></div>
+      <div><dt>Based in</dt><dd>Seattle</dd></div>
+      <div><dt>Genres</dt><dd>Open format</dd></div>
+    </dl>
+  </section>
+
+  <section id="playlists" class="section">
+    <div class="section-head">
+      <h2>Playlists</h2>
+      <p>Built from my Serato crates.</p>
+    </div>
+    <div id="playlist-grid" class="playlist-grid"></div>
+  </section>
+
+  <section id="crates" class="section">
+    <div class="section-head">
+      <h2>Crates</h2>
+      <p>Browse what's in the bag. Search every track, or filter by BPM.</p>
+    </div>
+    <div class="browser">
+      <aside class="crate-list" id="crate-list" aria-label="Crates"></aside>
+      <div class="tracks">
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search artist or title…" aria-label="Search tracks">
+          <label>BPM <input id="bpm-min" type="number" min="50" max="220" placeholder="min" aria-label="Minimum BPM"></label>
+          <label>to <input id="bpm-max" type="number" min="50" max="220" placeholder="max" aria-label="Maximum BPM"></label>
+        </div>
+        <p class="result-meta" id="result-meta"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th data-sort="artist">Artist</th>
+              <th data-sort="title">Title</th>
+              <th data-sort="bpm" class="num">BPM</th>
+              <th data-sort="key">Key</th>
+              <th data-sort="year" class="num">Year</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <button class="btn btn-ghost more" id="more" hidden>Show more</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="stats" class="section">
+    <div class="section-head">
+      <h2>The sound</h2>
+      <p>What the library looks like, by the numbers.</p>
+    </div>
+    <div class="charts">
+      <figure class="chart"><figcaption>Tempo (BPM)</figcaption><div id="bpm-chart" class="hist"></div><div class="axis" id="bpm-axis"></div></figure>
+      <figure class="chart"><figcaption>Tracks by decade crate</figcaption><div id="decade-chart" class="bars"></div></figure>
+      <figure class="chart"><figcaption>Top genres</figcaption><div id="genre-chart" class="bars"></div></figure>
+    </div>
+  </section>
+
+  <section id="book" class="section book">
+    <h2>Book DJ Jason Clark</h2>
+    <p>Clubs, private parties, weddings and corporate events.</p>
+    <!-- TODO: replace booking@example.com with your booking email -->
+    <div class="cta">
+      <a class="btn" href="mailto:booking@example.com?subject=Booking%20inquiry">Email for bookings</a>
+      <a class="btn btn-ghost" href="https://www.mixcloud.com/djjasonclark/" target="_blank" rel="noopener">Mixcloud</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> DJ Jason Clark</p>
+</footer>
+
+<script src="assets/app.js" defer></script>
+<script src="assets/mixes.js" defer></script>
+</body>
+</html>
