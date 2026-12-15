@@ -84,6 +84,24 @@ THEMES = [
          desc="Deep house, nu disco and tropical house: warm-up and sunset energy.",
          keep=lambda s: under("FAST BEATS / Deep House", "FAST BEATS / Nu Disco", "FAST BEATS / Tropical House",
                               "FAST BEATS / Chill House", "FAST BEATS / Piano House")(s["crates"])),
+    # EDM sets built from the FAST BEATS genre crates; unique=True: no song already used in another set
+    dict(name="Mainstage: Electro & Progressive", size=50, clean=False, unique=True,
+         desc="Electro, big room and progressive house: festival-mainstage anthems at 126–132 BPM.",
+         keep=lambda s: under("FAST BEATS / Electro house", "FAST BEATS / Big Room House",
+                              "FAST BEATS / Progressive house")(s["crates"]) and 125 <= fold(s["bpm"]) <= 133),
+    dict(name="Future & Bass House", size=50, clean=False, unique=True,
+         desc="Future house and bass house: bouncy, wobbly, 124–128 BPM club weapons.",
+         keep=lambda s: under("FAST BEATS / Future House", "FAST BEATS / Bass House")(s["crates"])),
+    dict(name="Warm-Up House", size=40, clean=False, unique=True,
+         desc="House, piano house and deep house at 115–124 BPM: easing a room into the night.",
+         keep=lambda s: under("FAST BEATS / House", "FAST BEATS / Piano House", "FAST BEATS / Deep House")(s["crates"])
+         and 112 <= fold(s["bpm"]) <= 124.5),
+    dict(name="Underground: Tech & Tribal", size=40, clean=False, unique=True,
+         desc="Tech house and tribal house: drums, grooves and late-night pressure.",
+         keep=lambda s: under("FAST BEATS / Tech House", "FAST BEATS / Tribal House", "FAST BEATS / UK Garage")(s["crates"])),
+    dict(name="Bass Drop: Dubstep & Future Bass", size=40, clean=False, unique=True,
+         desc="Dubstep, future bass and electronica: half-time drops and big, emotional synths.",
+         keep=lambda s: under("FAST BEATS / Dubstep", "FAST BEATS / Electronica", "SLOW BEATS / Future bass")(s["crates"])),
 ]
 MAX_PLAYLISTS_PER_SONG = 2
 
@@ -231,7 +249,7 @@ def build(yt):
             if len(picked) >= th["size"]:
                 break
             k = (norm(s["primary"]), norm(s["title"]))
-            if used[k] >= MAX_PLAYLISTS_PER_SONG:
+            if used[k] >= (1 if th.get("unique") else MAX_PLAYLISTS_PER_SONG):
                 continue
             if th["clean"]:
                 cand = clean_match(yt, ccache, s)
@@ -307,18 +325,40 @@ def write_review(plans):
 
 
 def publish(plan_path, privacy):
+    """Create new curated playlists; replace the songs of ones already on the site (same link)."""
+    from spotify_playlist import SITE_PLAYLISTS
     writer = ytp.signed_in_client()
     for p in json.load(open(plan_path)):
         name = PREFIX + p["name"]
-        pid = writer.create_playlist(name[:150], p["desc"][:5000], privacy_status=privacy)
+        site = json.load(open(SITE_PLAYLISTS))
+        old = next((e for e in site if e["name"] == name and e.get("youtube")), None)
+        if old:
+            pid = old["youtube"].split("list=")[1]
+            cur = writer.get_playlist(pid, limit=None)["tracks"]
+            if [t["videoId"] for t in cur] == p["ids"]:
+                print(f"unchanged {name}")
+                continue
+            if cur:
+                writer.remove_playlist_items(pid, [{"videoId": t["videoId"], "setVideoId": t["setVideoId"]} for t in cur])
+            writer.edit_playlist(pid, description=p["desc"][:5000])
+            verb = "updated"
+        else:
+            pid = writer.create_playlist(name[:150], p["desc"][:5000], privacy_status=privacy)
+            verb = "created"
         for k in range(0, len(p["ids"]), 100):
-            writer.add_playlist_items(pid, p["ids"][k:k + 100])
+            writer.add_playlist_items(pid, p["ids"][k:k + 100], duplicates=True)
             time.sleep(1)
         url = f"https://music.youtube.com/playlist?list={pid}"
-        print(f"created {name}: {url} ({len(p['ids'])} songs)")
+        print(f"{verb} {name}: {url} ({len(p['ids'])} songs)")
         if privacy != "PRIVATE":
+            time.sleep(3)  # let YouTube rebuild the cover from the new first songs
             publish_to_site(name, "youtube", url, len(p["ids"]),
                             cover=ytp.playlist_cover(writer, pid, name), group="Curated", desc=p["desc"])
+            site = json.load(open(SITE_PLAYLISTS))
+            for e in site:
+                if e["name"] == name:
+                    e["tracks"] = len(p["ids"])  # exact count, also when a set shrank
+            json.dump(site, open(SITE_PLAYLISTS, "w"), ensure_ascii=False, indent=1)
 
 
 def main():

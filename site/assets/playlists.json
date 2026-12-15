@@ -172,5 +172,122 @@
   "cover": "assets/covers/dj-jason-clark-deep-disco-tropical.jpg",
   "group": "Curated",
   "desc": "Deep house, nu disco and tropical house: warm-up and sunset energy."
+ },
+ {
+  "name": "DJ Jason Clark – Electro House",
+  "youtube": "https://music.youtube.com/playlist?list=PLRziisI9-VlM",
+  "tracks": 241,
+  "cover": "assets/covers/electro-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Progressive House",
+  "youtube": "https://music.youtube.com/playlist?list=PLbF9zOQ2Bj78",
+  "tracks": 208,
+  "cover": "assets/covers/progressive-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Future House",
+  "youtube": "https://music.youtube.com/playlist?list=PLPv9qvQgNLHc",
+  "tracks": 178,
+  "cover": "assets/covers/future-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Bass House",
+  "youtube": "https://music.youtube.com/playlist?list=PLcqMocxJwHpM",
+  "tracks": 74,
+  "cover": "assets/covers/bass-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – House",
+  "youtube": "https://music.youtube.com/playlist?list=PLSiXxx3bJn_Q",
+  "tracks": 251,
+  "cover": "assets/covers/house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Deep House",
+  "youtube": "https://music.youtube.com/playlist?list=PLF5SExU2Wb-A",
+  "tracks": 155,
+  "cover": "assets/covers/deep-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Nu Disco",
+  "youtube": "https://music.youtube.com/playlist?list=PLdExDkbXOUok",
+  "tracks": 80,
+  "cover": "assets/covers/nu-disco.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Tropical House",
+  "youtube": "https://music.youtube.com/playlist?list=PLGyR-ZsBJdf4",
+  "tracks": 73,
+  "cover": "assets/covers/tropical-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Tech House",
+  "youtube": "https://music.youtube.com/playlist?list=PLeP6d9fILcFU",
+  "tracks": 39,
+  "cover": "assets/covers/tech-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Tribal House",
+  "youtube": "https://music.youtube.com/playlist?list=PLe0mEvgaNTlU",
+  "tracks": 72,
+  "cover": "assets/covers/tribal-house.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Dubstep",
+  "youtube": "https://music.youtube.com/playlist?list=PLZ1dX549GhJQ",
+  "tracks": 53,
+  "cover": "assets/covers/dubstep.jpg",
+  "group": "EDM"
+ },
+ {
+  "name": "DJ Jason Clark – Mainstage: Electro & Progressive",
+  "youtube": "https://music.youtube.com/playlist?list=PLb302BxkpU6w",
+  "tracks": 50,
+  "cover": "assets/covers/dj-jason-clark-mainstage-electro-progressive.jpg",
+  "group": "Curated",
+  "desc": "Electro, big room and progressive house: festival-mainstage anthems at 126–132 BPM."
+ },
+ {
+  "name": "DJ Jason Clark – Future & Bass House",
+  "youtube": "https://music.youtube.com/playlist?list=PLKqzzgAf9ZyA",
+  "tracks": 50,
+  "cover": "assets/covers/dj-jason-clark-future-bass-house.jpg",
+  "group": "Curated",
+  "desc": "Future house and bass house: bouncy, wobbly, 124–128 BPM club weapons."
+ },
+ {
+  "name": "DJ Jason Clark – Warm-Up House",
+  "youtube": "https://music.youtube.com/playlist?list=PLFkEy8iZn4jo",
+  "tracks": 40,
+  "cover": "assets/covers/dj-jason-clark-warm-up-house.jpg",
+  "group": "Curated",
+  "desc": "House, piano house and deep house at 115–124 BPM: easing a room into the night."
+ },
+ {
+  "name": "DJ Jason Clark – Underground: Tech & Tribal",
+  "youtube": "https://music.youtube.com/playlist?list=PLNpX_bDvH1xI",
+  "tracks": 40,
+  "cover": "assets/covers/dj-jason-clark-underground-tech-tribal.jpg",
+  "group": "Curated",
+  "desc": "Tech house and tribal house: drums, grooves and late-night pressure."
+ },
+ {
+  "name": "DJ Jason Clark – Bass Drop: Dubstep & Future Bass",
+  "youtube": "https://music.youtube.com/playlist?list=PLXWqqQjfvnrw",
+  "tracks": 40,
+  "cover": "assets/covers/dj-jason-clark-bass-drop-dubstep-future-bass.jpg",
+  "group": "Curated",
+  "desc": "Dubstep, future bass and electronica: half-time drops and big, emotional synths."
  }
 ]

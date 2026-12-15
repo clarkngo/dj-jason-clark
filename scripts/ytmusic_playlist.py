@@ -188,6 +188,7 @@ def main():
     ap.add_argument("--name", help="combine all selected crates into ONE playlist")
     ap.add_argument("--prefix", default="DJ Jason Clark – ")
     ap.add_argument("--privacy", choices=["PRIVATE", "UNLISTED", "PUBLIC"], default="PRIVATE")
+    ap.add_argument("--group", help="site group for these playlists, e.g. EDM")
     args = ap.parse_args()
 
     crates = load_crates()
@@ -232,7 +233,8 @@ def main():
         url = f"https://music.youtube.com/playlist?list={pid}"
         print(f"  created: {url}  ({len(ids)} tracks)")
         if args.privacy != "PRIVATE":
-            publish_to_site(pl_name, "youtube", url, len(ids), cover=playlist_cover(writer, pid, pl_name))
+            publish_to_site(pl_name, "youtube", url, len(ids), cover=playlist_cover(writer, pid, pl_name),
+                            group=args.group)
 
 
 if __name__ == "__main__":
