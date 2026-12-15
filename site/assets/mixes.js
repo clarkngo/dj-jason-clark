@@ -33,6 +33,7 @@
     const mini = mobile.matches ? "&mini=1" : "";
     $("#player").innerHTML = `<iframe title="${esc(m.name)}" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&light=0${mini}${autoplay ? "&autoplay=1" : ""}&feed=${feed}" allow="autoplay; encrypted-media"></iframe>`;
     document.body.classList.add("has-player");
+    if (window.DJViz) window.DJViz.attach($("#player iframe"), m.tagNames || (m.tags || []).map((t) => t.name));
     document.querySelectorAll(".mix").forEach((b) => b.setAttribute("aria-current", b.dataset.key === current ? "true" : "false"));
   }
 

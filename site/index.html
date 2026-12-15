@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <meta property="og:image" content="https://clarkngo.github.io/djjasonclark/assets/img/hero.jpg">
-<link rel="stylesheet" href="assets/style.css?v=8">
+<link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
 <header class="nav">
@@ -49,6 +49,7 @@
       <h2>Mixes</h2>
       <p>Live sets and studio mixes on <a href="https://www.mixcloud.com/djjasonclark/" target="_blank" rel="noopener">Mixcloud</a>.</p>
     </div>
+    <canvas class="viz" id="viz" aria-hidden="true"></canvas>
     <div class="player" id="player"></div>
     <div class="chips" id="mix-tags" role="group" aria-label="Filter mixes by genre"></div>
     <div class="mix-grid" id="mix-grid"><p class="empty">Loading mixes…</p></div>
@@ -156,7 +157,8 @@
   <p>© <span id="year"></span> DJ Jason Clark</p>
 </footer>
 
-<script src="assets/app.js?v=8" defer></script>
-<script src="assets/mixes.js?v=8" defer></script>
+<script src="assets/app.js?v=9" defer></script>
+<script src="assets/visualizer.js?v=9" defer></script>
+<script src="assets/mixes.js?v=9" defer></script>
 </body>
 </html>
