@@ -401,3 +401,5 @@ td.muted { color: var(--muted); }
   .gallery figure, .gallery .g-wide { flex: 0 0 82%; scroll-snap-align: center; }
   .flyers { gap: 8px; }
 }
+.pl-group { grid-column: 1 / -1; margin: 18px 0 -6px; font: 600 .85rem var(--display); color: var(--muted); text-transform: uppercase; letter-spacing: .14em; }
+.pl-group:first-child { margin-top: 0; }

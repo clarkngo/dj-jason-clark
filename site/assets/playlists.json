@@ -64,5 +64,41 @@
   "youtube": "https://music.youtube.com/playlist?list=PLDJHoCwTbVkI",
   "tracks": 165,
   "cover": "assets/covers/dj-jason-clark-90s-pop.jpg"
+ },
+ {
+  "name": "Level 1 EDM",
+  "youtube": "https://music.youtube.com/playlist?list=PLfsF6M8E0rC4",
+  "tracks": 204,
+  "cover": "assets/covers/level-1-edm.jpg"
+ },
+ {
+  "name": "Level 2 EDM",
+  "youtube": "https://music.youtube.com/playlist?list=PLNVIi0L3953c",
+  "tracks": 193,
+  "cover": "assets/covers/level-2-edm.jpg"
+ },
+ {
+  "name": "Level 3 EDM",
+  "youtube": "https://music.youtube.com/playlist?list=PLIgXpk6SfqQA",
+  "tracks": 184,
+  "cover": "assets/covers/level-3-edm.jpg"
+ },
+ {
+  "name": "Level 4 EDM",
+  "youtube": "https://music.youtube.com/playlist?list=PLW2Xq-iG6lq0",
+  "tracks": 216,
+  "cover": "assets/covers/level-4-edm.jpg"
+ },
+ {
+  "name": "Japanese EDM",
+  "youtube": "https://music.youtube.com/playlist?list=PLNstu1A9di3w",
+  "tracks": 17,
+  "cover": "assets/covers/japanese-edm.jpg"
+ },
+ {
+  "name": "Halloween EDM",
+  "youtube": "https://music.youtube.com/playlist?list=PLZpCHS2tn1Pw",
+  "tracks": 13,
+  "cover": "assets/covers/halloween-edm.jpg"
  }
 ]

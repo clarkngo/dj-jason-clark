@@ -26,8 +26,19 @@
         const d = +m[1];
         return d >= 50 ? 1900 + d : 2000 + d;
       };
-      list.sort((a, b) => decade(a.name) - decade(b.name) || short(a.name).localeCompare(short(b.name)));
+      // group: Pop first, then EDM (Level 1-4 before the themed ones)
+      const group = (n) => (/\bEDM\b/i.test(n) ? 1 : 0);
+      const level = (n) => { const m = short(n).match(/^Level (\d+)/i); return m ? +m[1] : 99; };
+      list.sort((a, b) => group(a.name) - group(b.name) || decade(a.name) - decade(b.name) ||
+        level(a.name) - level(b.name) || short(a.name).localeCompare(short(b.name)));
+      let lastGroup = null;
       grid.innerHTML = list.map((p) => {
+        const g = group(p.name);
+        const head = g !== lastGroup ? `<h3 class="pl-group">${g ? "EDM" : "Pop"}</h3>` : "";
+        lastGroup = g;
+        return head + card(p);
+      }).join("");
+      function card(p) {
         const href = p.youtube || p.spotify;
         const cover = p.cover
           ? `<img src="${esc(p.cover)}" alt="" loading="lazy">`
@@ -42,7 +53,7 @@
           <p class="pl-meta">${p.tracks ? fmt(p.tracks) + " songs" : ""}</p>
           <div class="links">${links}</div>
         </article>`;
-      }).join("");
+      }
     });
 
   // ---------- library ----------
