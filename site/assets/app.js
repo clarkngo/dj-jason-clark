@@ -190,13 +190,12 @@
   const tabs = [...document.querySelectorAll(".tabbar a")];
   const setTab = (id) => tabs.forEach((a) => a.setAttribute("aria-current", a.dataset.tab === id ? "true" : "false"));
   setTab("top");
-  const sections = ["mixes", "about", "live", "playlists", "crates", "stats", "book"].map((id) => document.getElementById(id));
+  const sections = ["mixes", "about", "live", "playlists", "crates", "stats"].map((id) => document.getElementById(id));
   const tabFor = { about: "mixes", live: "mixes", stats: "crates" };
   addEventListener("scroll", () => {
     const y = scrollY + innerHeight * 0.35;
     let cur = "top";
     for (const sec of sections) if (sec && sec.offsetTop <= y) cur = tabFor[sec.id] || sec.id;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) cur = "book";
     setTab(cur);
   }, { passive: true });
 

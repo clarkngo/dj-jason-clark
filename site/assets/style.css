@@ -180,9 +180,6 @@ td.muted { color: var(--muted); }
 .bar i { display: block; height: 10px; border-radius: 99px; background: linear-gradient(90deg, var(--accent-2), #6a7bff); }
 .bar span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 
-/* book */
-.book { text-align: center; }
-.book p { color: var(--muted); margin: 10px 0 26px; }
 .footer { border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; padding: 28px; }
 
 @media (max-width: 820px) {
@@ -243,7 +240,7 @@ td.muted { color: var(--muted); }
 
   /* bottom tab bar */
   .tabbar {
-    display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 30; left: 0; right: 0; bottom: 0;
     height: calc(var(--tabbar) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
     background: rgba(14, 14, 20, .94); backdrop-filter: blur(14px); border-top: 1px solid var(--line);
   }
@@ -323,8 +320,6 @@ td.muted { color: var(--muted); }
   .chart { padding: 16px; }
   .bar { grid-template-columns: 84px 1fr 44px; }
 
-  .book .cta { flex-direction: column; align-items: stretch; }
-  .book .cta .btn { max-width: none; text-align: center; }
 }
 
 /* ---------- photos ---------- */
@@ -370,12 +365,6 @@ td.muted { color: var(--muted); }
 .flyers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .flyers img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: var(--radius); display: block; }
 .credit { color: var(--muted); font-size: .75rem; margin: 12px 0 0; }
-
-/* book: controller photo behind */
-.book {
-  position: relative; overflow: hidden; border-radius: 0;
-  background: linear-gradient(rgba(11,11,16,.82), rgba(11,11,16,.92)), url("img/book-bg.jpg") center / cover;
-}
 
 @media (max-width: 820px) {
   .hero { display: block; text-align: center; padding: 0 18px 40px; min-height: 0; }
