@@ -77,6 +77,17 @@
   // Switch between the full and docked mini player when the screen size changes.
   mobile.addEventListener("change", () => { const m = mixes.find((x) => x.key === current); if (m) play(m, false); });
   $("#mix-more").addEventListener("click", () => { shown += PAGE; renderGrid(); });
+  // hooks for the site-wide search (search.js)
+  window.DJMixes = {
+    list: () => mixes,
+    tidy,
+    play(key) {
+      const m = mixes.find((x) => x.key === key);
+      if (!m) return;
+      play(m, true);
+      $("#player").scrollIntoView({ behavior: "smooth", block: "center" });
+    },
+  };
 
   load().then(() => {
     if (!mixes.length) throw new Error("no mixes");

@@ -6,13 +6,14 @@
 
   const PAGE = 100;
   const state = { crate: null, q: "", min: null, max: null, sort: null, dir: 1, shown: PAGE };
-  let LIB, ALL_IDS;
+  let LIB, ALL_IDS, PLAYLISTS = [];
 
   // ---------- playlists ----------
   fetch("assets/playlists.json")
     .then((r) => (r.ok ? r.json() : []))
     .catch(() => [])
     .then((list) => {
+      PLAYLISTS = list;
       const grid = $("#playlist-grid");
       if (!list.length) {
         grid.innerHTML = '<p class="empty">Spotify and YouTube Music playlists are on the way.</p>';
@@ -167,7 +168,7 @@
     }).join("");
     $("#rows").innerHTML = rows || '<tr><td colspan="5" class="muted">No tracks match.</td></tr>';
     const where = state.crate == null ? "the whole library" : LIB.crates[state.crate].name;
-    $("#result-meta").textContent = `${fmt(ids.length)} tracks in ${where}`;
+    $("#result-meta").textContent = `${fmt(ids.length)} ${ids.length === 1 ? "track" : "tracks"} in ${where}`;
     $("#more").hidden = ids.length <= state.shown;
   }
 
@@ -185,6 +186,25 @@
     th.setAttribute("aria-sort", state.dir === 1 ? "ascending" : "descending");
     render();
   }));
+
+  // ---------- hooks for the site-wide search (search.js) ----------
+  window.DJSite = {
+    lib: () => LIB,
+    playlists: () => PLAYLISTS,
+    openCrate(i) {
+      const b = $(`#crate-list button[data-crate="${i}"]`);
+      if (b) b.click();
+      $("#crates").scrollIntoView({ behavior: "smooth" });
+    },
+    searchTracks(q) {
+      const all = $('#crate-list button[data-crate=""]');
+      if (all) all.click();
+      $("#q").value = q;
+      state.q = q; state.shown = PAGE;
+      if (LIB) render();
+      $("#crates").scrollIntoView({ behavior: "smooth" });
+    },
+  };
 
   // ---------- bottom tab bar: highlight the section in view ----------
   const tabs = [...document.querySelectorAll(".tabbar a")];
