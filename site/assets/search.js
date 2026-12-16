@@ -16,14 +16,16 @@
   let items = [];   // the clickable results currently shown
   let active = -1;
 
-  function open() {
+  function open(q) {
+    if (typeof q === "string") input.value = q;
     if (!dlg.open) dlg.showModal();
     input.select();
     run();
   }
   function close() { if (dlg.open) dlg.close(); }
 
-  document.querySelectorAll("[data-open-search]").forEach((b) => b.addEventListener("click", open));
+  // header button, hero field and quick-search chips (data-q fills in the search)
+  document.querySelectorAll("[data-open-search]").forEach((b) => b.addEventListener("click", () => open(b.dataset.q)));
   addEventListener("keydown", (e) => {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
     if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !dlg.open)) {
