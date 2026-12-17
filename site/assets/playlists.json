@@ -87,13 +87,15 @@
   "name": "Level 2 EDM",
   "youtube": "https://music.youtube.com/playlist?list=PLNVIi0L3953c",
   "tracks": 193,
-  "cover": "assets/covers/level-2-edm.jpg"
+  "cover": "assets/covers/level-2-edm.jpg",
+  "spotify": "https://open.spotify.com/playlist/19hILuPpnAxWpBg17GjlqL"
  },
  {
   "name": "Level 3 EDM",
   "youtube": "https://music.youtube.com/playlist?list=PLIgXpk6SfqQA",
   "tracks": 184,
-  "cover": "assets/covers/level-3-edm.jpg"
+  "cover": "assets/covers/level-3-edm.jpg",
+  "spotify": "https://open.spotify.com/playlist/6gzVbr1E4BovILQQ2Erg4t"
  },
  {
   "name": "Level 4 EDM",
