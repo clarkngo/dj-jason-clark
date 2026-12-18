@@ -101,19 +101,22 @@
   "name": "Level 4 EDM",
   "youtube": "https://music.youtube.com/playlist?list=PLW2Xq-iG6lq0",
   "tracks": 205,
-  "cover": "assets/covers/level-4-edm.jpg"
+  "cover": "assets/covers/level-4-edm.jpg",
+  "spotify": "https://open.spotify.com/playlist/3x826KzKPtZ4UuC6ugBTol"
  },
  {
   "name": "Japanese EDM",
   "youtube": "https://music.youtube.com/playlist?list=PLNstu1A9di3w",
   "tracks": 17,
-  "cover": "assets/covers/japanese-edm.jpg"
+  "cover": "assets/covers/japanese-edm.jpg",
+  "spotify": "https://open.spotify.com/playlist/4BAcRDWGq4FwHCCvHFpBoB"
  },
  {
   "name": "Halloween EDM",
   "youtube": "https://music.youtube.com/playlist?list=PLZpCHS2tn1Pw",
   "tracks": 13,
-  "cover": "assets/covers/halloween-edm.jpg"
+  "cover": "assets/covers/halloween-edm.jpg",
+  "spotify": "https://open.spotify.com/playlist/1SM9qSp8u5d8fC2q9MjMLa"
  },
  {
   "name": "DJ Jason Clark – Signature Set",
